@@ -6,17 +6,6 @@ export const data = new SlashCommandBuilder()
     .setDescription("Collection of Verification commands.");
 
 data.addSubcommand(subcommand => subcommand
-    .setName("setchannel")
-    .setDescription("Sets the channel where new members will be displayed.")
-    .addChannelOption(option => option
-        .setName("channel")
-        .setDescription("The channel to display new members in.")
-        .addChannelTypes(ChannelType.GuildText)
-        .setRequired(true)
-    )
-);
-
-data.addSubcommand(subcommand => subcommand
     .setName("setrole")
     .setDescription("Sets the role to give to verified users.")
     .addRoleOption(option => option
