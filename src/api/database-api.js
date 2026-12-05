@@ -1,0 +1,45 @@
+import { MongoClient } from "mongodb";
+import { dbName } from "../data/db-config.js";
+
+async function createConnectionToCollection(collName) {
+    const client = new MongoClient("mongodb://localhost:27017/main");
+    let collection;
+    try {
+        const db = client.db(dbName);
+        collection = db.collection(collName);
+    } catch(err) {
+        console.error(err);
+    }
+    return collection;
+}
+
+async function update(collName, filter, query) {
+    const collection = await createConnectionToCollection(collName);
+    try {
+        await collection.updateOne(filter, { $set: query }, { upsert: true });
+    } catch(err) {
+        console.error(err);
+    }
+}
+
+async function find(collName, filter) {
+    const collection = await createConnectionToCollection(collName);
+    let data;
+    try {
+        data = await collection.findOne(filter);
+    } catch(err) {
+        console.error(err);
+    }
+    return data;
+}
+
+async function remove(collName, filter) {
+    const collection = await createConnectionToCollection(collName);
+    try {
+        await collection.deleteOne(filter);
+    } catch(err) {
+        console.error(err);
+    }
+}
+
+export default { update, find, remove };

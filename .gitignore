@@ -1,0 +1,4 @@
+node_modules
+
+src/data/bot-secrets.js
+src/data/db-config.js
