@@ -1,13 +1,20 @@
 import path from "node:path";
 import fs from "node:fs";
+import CmdErrorEmbed from "../embeds/cmd-error-embed.js";
 
 async function executeCommand(interaction, command) {
     const permissions = command.permissions ?? [];
     const member = interaction.member;
     if (!member.permissions.has(permissions)) {
+        await interaction.reply({ embeds: [CmdErrorEmbed.build("You don't have permission to run this command.")] });
         return;
     }
-    await command.execute(interaction);
+    try {
+        await command.execute(interaction);
+    } catch(err) {
+        await interaction.reply({ embeds: [CmdErrorEmbed.build("Unknown error while running command.")] });
+        console.error(err);
+    }
 }
 
 async function executeImportedFile(interaction, filePath) {

@@ -3,7 +3,7 @@ import DatabaseAPI from "../api/database-api.js";
 async function sendJALMessage(member, guild, channelId, Embed) {
     const guildChannels = guild.channels;
     const channel = guildChannels.cache.get(channelId);
-    if (!channel || !"build" in Embed) {
+    if (!channel) {
         return;
     }
     channel.send({ embeds: [Embed.build(member)] });
