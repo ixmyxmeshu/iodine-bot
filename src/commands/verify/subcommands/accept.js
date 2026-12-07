@@ -3,6 +3,8 @@ import JoinEmbed from "../../../embeds/joins_and_leaves/join-embed.js";
 import DatabaseAPI from "../../../api/database-api.js";
 import JALUtils from "../../../utils/jal-utils.js";
 
+export const permissions = [PermissionFlagsBits.Administrator];
+
 async function giveUserVerifiedRole(member, guild, roleId) {
     const guildRoles = guild.roles;
     const role = guildRoles.cache.get(roleId);
@@ -14,7 +16,7 @@ async function giveUserVerifiedRole(member, guild, roleId) {
 }
 
 export async function execute(interaction) {
-    const member = interaction.member;
+    const member = interaction.options.getUser("user");
     const guild = interaction.guild;
     const data = await DatabaseAPI.find("GuildSettings", { guildId: guild.id });
     if (!data || !"verify_RoleId" in data) {

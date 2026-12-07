@@ -18,6 +18,11 @@ data.addSubcommand(subcommand => subcommand
 data.addSubcommand(subcommand => subcommand
     .setName("accept")
     .setDescription("Accepts the user into the server.")
+    .addUserOption(option => option
+        .setName("user")
+        .setDescription("The user to accept into the server.")
+        .setRequired(true)
+    )
 );
 
 export const execute = await CommandsUtils.transferToSubcommandExecute(import.meta.dirname);
