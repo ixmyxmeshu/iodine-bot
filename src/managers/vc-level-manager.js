@@ -3,11 +3,12 @@ import { client } from "../managers/client-ready.js";
 import LevelUtils from "../utils/level-utils.js";
 
 function giveVoiceXP(channel) {
+    const guild = channel.guild;
     if (channel.type != ChannelType.GuildVoice) {
         return;
     }
     channel.members.forEach(async member => {
-        if (member.voice.selfMute || member.voice.selfDeaf) {
+        if (member.voice.selfMute || member.voice.selfDeaf || channel.id == guild.afkChannelId || !channel.members.at(1)) {
             return;
         }
         await LevelUtils.giveMemberXP(member, 20);

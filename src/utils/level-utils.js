@@ -8,7 +8,7 @@ async function giveMemberXP(member, amount) {
     };
     const data = await DatabaseAPI.find("GuildUserData", filter);
     let currentXP;
-    if (!data || !"level_XP" in data) {
+    if (!data || !("level_XP" in data)) {
         currentXP = 0;
     }
     currentXP = currentXP ?? data.level_XP;
