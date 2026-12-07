@@ -17,5 +17,5 @@ export async function eventExecute(message) {
         return;
     }
     await DatabaseAPI.update("GuildUserData", filter, { level_TextCooldown: Date.now() });
-    await LevelUtils.giveMemberXP(member, 60);
+    await LevelUtils.giveMemberXP(member, 15);
 }
