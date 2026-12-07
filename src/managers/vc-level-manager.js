@@ -7,6 +7,9 @@ function giveVoiceXP(channel) {
         return;
     }
     channel.members.forEach(async member => {
+        if (member.voice.selfMute || member.voice.selfDeaf) {
+            return;
+        }
         await LevelUtils.giveMemberXP(member, 20);
     });
 }
