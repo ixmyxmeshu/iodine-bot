@@ -15,7 +15,7 @@ client.commands = new Collection();
 const fetchedCommands = await CommandUtils.fetchCommands();
 
 function connectEventsIfAvailable(manager) {
-    if (!"eventName" in manager || !"eventExecute" in manager) {
+    if (!("eventName" in manager) || !("eventExecute" in manager)) {
         return;
     }
     if (manager.isOnce) {

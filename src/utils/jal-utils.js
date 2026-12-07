@@ -12,7 +12,7 @@ async function sendJALMessage(member, guild, channelId, Embed) {
 async function sendMessageInJALChannel(member, Embed) {
     const guild = member.guild;
     const data = await DatabaseAPI.find("GuildSettings", { guildId: guild.id });
-    if (!data || !"jal_ChannelId" in data) {
+    if (!data || !("jal_ChannelId" in data)) {
         return;
     }
     await sendJALMessage(member, guild, data.jal_ChannelId, Embed);

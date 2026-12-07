@@ -19,7 +19,7 @@ export async function execute(interaction) {
     const member = interaction.options.getMember("user");
     const guild = interaction.guild;
     const data = await DatabaseAPI.find("GuildSettings", { guildId: guild.id });
-    if (!data || !"verify_RoleId" in data) {
+    if (!data || !("verify_RoleId" in data)) {
         return;
     }
     await giveUserVerifiedRole(member, guild, data.verify_RoleId);

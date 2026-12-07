@@ -33,7 +33,7 @@ async function transferToSubcommandExecute(dirName) {
 }
 
 function validateCommand(command) {
-    if (!"data" in command || !"execute" in command) {
+    if (!("data" in command) || !("execute" in command)) {
         return;
     }
     return command;
