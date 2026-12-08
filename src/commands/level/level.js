@@ -8,6 +8,6 @@ export const data = new SlashCommandBuilder()
 data.addSubcommand(subcommand => subcommand
     .setName("leaderboard")
     .setDescription("Displays members with the highest levels in the server.")
-)
+);
 
 export const execute = await CommandUtils.transferToSubcommandExecute(import.meta.dirname);

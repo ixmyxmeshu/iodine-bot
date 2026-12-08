@@ -1,26 +1,48 @@
 import { EmbedBuilder } from "discord.js";
 import { baseLevelXP } from "../data/level-config.js";
+import DatabaseAPI from "../api/database-api.js";
 
-function buildDescription(data) {
+async function getLevelValues(workingData) {
+    const level = workingData.level_Level ?? 0;
+    const currentXP = workingData.level_XP ?? 0;
+    const neededXP = baseLevelXP * Math.ceil((level + 1) / 10);
+    return { level, currentXP, neededXP };
+}
+
+async function addCallerToDescription(member, guild, data) {
+    const userData = await DatabaseAPI.find("GuildUserData", { guildId: guild.id, userId: member.id });
+    if (!userData || !("level_XP" in userData)) {
+        return "";
+    }
+    for (let i = 0; i < data.length; i++) {
+        if (data[i].userId != userData.userId) {
+            continue;
+        }
+        const workingData = data[i];
+        const { level, currentXP, neededXP } = await getLevelValues(workingData);
+        return "\n" + "..and you're at **[#" + (i + 1) + "]** with Level " + level + " @ " + currentXP + "/" + neededXP + " xp";
+    }
+}
+
+async function buildDescription(data, guild, member) {
     let description = "This is the leaderboard of the most active users\non the server..\n\n... well since the leveling system was added...\n\n";
     for (let i = 0; i < 10; i++) {
         const workingData = data[i];
         if (!workingData) {
             break;
         }
-        const level = workingData.level_Level ?? 0;
-        const currentXP = workingData.level_XP ?? 0;
-        const neededXP = baseLevelXP * Math.ceil((level + 1) / 10);
+        const { level, currentXP, neededXP } = await getLevelValues(workingData);
         description += "**[#" + (i + 1) + "]** <@" + workingData.userId + "> Level " + level + " @ " + currentXP + "/" + neededXP + " xp\n";
         if (i == 2 && data[i + 1]) {
             description += "\n";
         }
     }
+    description += await addCallerToDescription(member, guild, data);
     return description;
 }
 
-function build(guild, data) {
-    const description = buildDescription(data);
+async function build(guild, member, data) {
+    const description = await buildDescription(data, guild, member);
     const embed = new EmbedBuilder()
         .setColor(0x0000ff)
         .setTitle("Level Leaderboard")
