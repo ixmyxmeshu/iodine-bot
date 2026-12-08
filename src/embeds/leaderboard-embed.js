@@ -9,9 +9,12 @@ function buildDescription(data) {
             break;
         }
         const level = workingData.level_Level ?? 0;
-        const currentXP = workingData.level_XP ?? 0; 
+        const currentXP = workingData.level_XP ?? 0;
         const neededXP = baseLevelXP * Math.ceil((level + 1) / 10);
-        description += "**[#" + (i + 1) + "]** <@" + workingData.userId + "> " + "Level " + level + " at " + currentXP + " out of " + neededXP + " xp\n";
+        description += "**[#" + (i + 1) + "]** <@" + workingData.userId + "> Level " + level + " @ " + currentXP + "/" + neededXP + " xp\n";
+        if (i == 2 && data[i + 1]) {
+            description += "\n";
+        }
     }
     return description;
 }

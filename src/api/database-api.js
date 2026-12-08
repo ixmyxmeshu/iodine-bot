@@ -31,7 +31,7 @@ async function find(collName, filter, retCursor) {
         console.error(err);
     }
     if (!retCursor) {
-        return data.toArray()[0];
+        return (await data.toArray()).at(0);
     }
     return data;
 }
