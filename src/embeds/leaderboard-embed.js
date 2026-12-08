@@ -25,7 +25,7 @@ async function addCallerToDescription(member, guild, data) {
 }
 
 async function buildDescription(data, guild, member) {
-    let description = "This is the leaderboard of the most active users\non the server..\n\n... well since the leveling system was added...\n\n";
+    let description = "this is the leaderboard of the most active users\non the server..\n\n... well since the leveling system was added...\n\n";
     for (let i = 0; i < 10; i++) {
         const workingData = data[i];
         if (!workingData) {
