@@ -22,15 +22,22 @@ async function update(collName, filter, query) {
     }
 }
 
-async function find(collName, filter) {
+async function find(collName, filter, retCursor) {
     const collection = await createConnectionToCollection(collName);
     let data;
     try {
-        data = await collection.findOne(filter);
+        data = collection.find(filter);
     } catch(err) {
         console.error(err);
     }
+    if (!retCursor) {
+        return data.toArray()[0];
+    }
     return data;
+}
+
+async function sortFind(collName) {
+
 }
 
 async function remove(collName, filter) {
