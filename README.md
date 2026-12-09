@@ -1,9 +1,9 @@
-<h1 align="center">
+<h1>
   <img src="images/bot_pfp.jpg" width="45px" height="45px">
   <sup>Iodine Bot</sup>
 </h1>
 
-<div align="center">
+<div>
 
   ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
   ![Activity](https://img.shields.io/github/commit-activity/m/ixmyxmeshu/iodine-bot?style=flat-square)
