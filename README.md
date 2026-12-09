@@ -6,9 +6,9 @@
 <div>
 
   ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
-  ![Activity](https://img.shields.io/github/commit-activity/m/ixmyxmeshu/iodine-bot?style=flat-square)
+  ![Activity](https://img.shields.io/github/commit-activity/m/ixmyxmeshu/iodine-bot?style=flat-square&logo=github)
   ![CoreLib](https://img.shields.io/badge/discord-js-black?style=flat-square)
-  ![Database](https://img.shields.io/badge/mongodb-dark_green?logo=mongodb&logoColor=white&style=flat-square)
+  ![Database](https://img.shields.io/badge/mongodb-green?logo=mongodb&logoColor=white&style=flat-square)
 
 </div>
 
