@@ -23,7 +23,7 @@ export async function execute(interaction) {
     const moderator = interaction.member;
     const query = {
         modId: moderator.id,
-        type: "Warning",
+        type: "warning",
         reason: reason
     };
     await DatabaseAPI.update("Infractions", { guildId: guild.id, userId: member.id }, query);

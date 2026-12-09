@@ -7,7 +7,7 @@ function buildDescription(data) {
         description += "**[#" + (i + 1) + "]** " + workingData.type + " issued by <@" + workingData.modId + '> for "' + workingData.reason + '"\n';
     }
     if (data.length == 0) {
-        description += "WOW! This person is completely clean! Keep it up man!";
+        description += "WOW! this person is completely clean! keep it up man!";
     }
     return description;
 }
