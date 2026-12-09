@@ -15,10 +15,10 @@ async function addCallerToDescription(member, guild, data) {
         return "";
     }
     for (let i = 0; i < data.length; i++) {
-        if (data[i].userId != userData.userId) {
+        const workingData = data[i];
+        if (workingData.userId != userData.userId) {
             continue;
         }
-        const workingData = data[i];
         const { level, currentXP, neededXP } = await getLevelValues(workingData);
         return "\n" + "..and you're at **[#" + (i + 1) + "]** with Level " + level + " @ " + currentXP + "/" + neededXP + " xp";
     }
