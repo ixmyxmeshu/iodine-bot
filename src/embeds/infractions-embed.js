@@ -6,6 +6,9 @@ function buildDescription(data) {
         const workingData = data[i];
         description += "**[#" + (i + 1) + "]** " + workingData.type + " issued by <@" + workingData.modId + '> for "' + workingData.reason + '"\n';
     }
+    if (data.length == 0) {
+        description += "WOW! This person is completely clean! Keep it up man!";
+    }
     return description;
 }
 
