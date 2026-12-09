@@ -36,10 +36,6 @@ async function find(collName, filter, retCursor) {
     return data;
 }
 
-async function sortFind(collName) {
-
-}
-
 async function remove(collName, filter) {
     const collection = await createConnectionToCollection(collName);
     try {

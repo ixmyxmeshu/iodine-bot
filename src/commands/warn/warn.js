@@ -20,7 +20,9 @@ export async function execute(interaction) {
     const member = interaction.options.getMember("user");
     const reason = interaction.options.getString("reason") ?? "No reason was provided.";
     const guild = interaction.guild;
+    const moderator = interaction.member;
     const query = {
+        modId: moderator.id,
         type: "Warning",
         reason: reason
     };
