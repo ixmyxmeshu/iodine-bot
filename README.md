@@ -22,6 +22,6 @@ The code is by no means designed to be used by anyone other than me so if you de
   <sup>Tools & Libraries Used</sup>
 </h1>
 
-`discord.js` - Core library that interacts with the Discord API (`npm install discord.js@latest`)
+`discord.js` - Core library that interacts with the Discord API
 
-`mongodb` - My database of choice for data storage (`npm install mongodb@latest`)
+`mongodb` - My database of choice for data storage
