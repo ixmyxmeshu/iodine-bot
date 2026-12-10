@@ -42,4 +42,14 @@ data.addSubcommand(subcommand => subcommand
     )
 );
 
+data.addSubcommand(subcommand => subcommand
+    .setName("setlimit")
+    .setDescription("Sets the user limit of your personal channel.")
+    .addIntegerOption(option => option
+        .setName("limit")
+        .setDescription("The new limit for the channel.")
+        .setRequired(true)
+    )
+);
+
 export const execute = await CommandUtils.transferToSubcommandExecute(import.meta.dirname);
