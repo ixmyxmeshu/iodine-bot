@@ -1,13 +1,11 @@
 import DatabaseAPI from "../../../api/database-api.js";
+import JTCUtils from "../../../utils/jtc-utils.js";
 
 async function setChannelNameIfPossible(member, channelId, name, isDefault) {
-    const guild = member.guild;
-    const data = await DatabaseAPI.find("JTCChannels", { guildId: guild.id, channelId: channelId });
-    if (!data || data.ownerId != member.id) {
+    const channel = await JTCUtils.validateChannelChange(member, channelId);
+    if (!channel) {
         return;
     }
-    const guildChannels = guild.channels;
-    const channel = guildChannels.cache.get(channelId);
     channel.setName(name);
     if (isDefault) {
         await DatabaseAPI.update("GuildUserData", { guildId: guild.id, userId: member.id }, { jtc_DefaultName: name });

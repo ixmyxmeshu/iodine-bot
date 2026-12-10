@@ -1,13 +1,10 @@
-import DatabaseAPI from "../../../api/database-api.js";
+import JTCUtils from "../../../utils/jtc-utils.js";
 
 async function setChannelLimitIfPossible(member, channelId, limit) {
-    const guild = member.guild;
-    const data = await DatabaseAPI.find("JTCChannels", { guildId: guild.id, channelId: channelId });
-    if (!data || data.ownerId != member.id) {
+    const channel = await JTCUtils.validateChannelChange(member, channelId);
+    if (!channel) {
         return;
     }
-    const guildChannels = guild.channels;
-    const channel = guildChannels.cache.get(channelId);
     channel.setUserLimit(limit);
 }
 
