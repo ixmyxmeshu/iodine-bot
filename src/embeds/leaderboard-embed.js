@@ -33,7 +33,7 @@ async function buildDescription(data, guild, member) {
         }
         const { level, currentXP, neededXP } = await getLevelValues(workingData);
         description += "**[#" + (i + 1) + "]** <@" + workingData.userId + "> Level " + level + " @ " + currentXP + "/" + neededXP + " xp\n";
-        if (i == 2 && data[i + 1]) {
+        if (i === 2 && data[i + 1]) {
             description += "\n";
         }
     }

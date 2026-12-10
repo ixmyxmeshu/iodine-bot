@@ -3,6 +3,7 @@ import JTCUtils from "../../../utils/jtc-utils.js";
 
 async function setChannelNameIfPossible(member, channelId, name, isDefault) {
     const channel = await JTCUtils.validateChannelChange(member, channelId);
+    const guild = member.guild;
     if (!channel) {
         return;
     }
