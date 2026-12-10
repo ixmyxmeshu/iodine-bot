@@ -10,8 +10,9 @@ async function addChannelToDatabase(guild, channel, member) {
 }
 
 async function createPersonalChannel(member, guild, categoryId) {
+    const data = await DatabaseAPI.find("GuildUserData", { guildId: guild.id, userId: member.id }) ?? {};
     const channelData = {
-        name: (member.nickname ?? member.displayName) + "'s Channel",
+        name: data.jtc_DefaultName ?? ((member.nickname ?? member.displayName) + "'s Channel"),
         type: ChannelType.GuildVoice,
         parent: categoryId
     };

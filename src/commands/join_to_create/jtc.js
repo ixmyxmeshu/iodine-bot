@@ -27,4 +27,19 @@ data.addSubcommand(subcommand => subcommand
     )
 );
 
+data.addSubcommand(subcommand => subcommand
+    .setName("setname")
+    .setDescription("Sets the name of your personal channel.")
+    .addStringOption(option => option
+        .setName("name")
+        .setDescription("The new name for the channel.")
+        .setRequired(true)
+    )
+    .addBooleanOption(option => option
+        .setName("default")
+        .setDescription("Whether this name should be your default.")
+        .setRequired(true)
+    )
+);
+
 export const execute = await CommandUtils.transferToSubcommandExecute(import.meta.dirname);
