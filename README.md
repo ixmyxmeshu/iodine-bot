@@ -7,7 +7,7 @@
 
   ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
   ![Activity](https://img.shields.io/github/commit-activity/m/ixmyxmeshu/iodine-bot?style=flat-square&logo=github)
-  ![CoreLib](https://img.shields.io/badge/discord-js-black?style=flat-square)
+  ![CoreLib](https://img.shields.io/badge/discord.js-v14.28.1-black?style=flat-square)
   ![Database](https://img.shields.io/badge/mongodb-green?logo=mongodb&logoColor=white&style=flat-square)
   ![Codacy](https://img.shields.io/codacy/grade/bbc33c457728423cb237ed0e854ca407?style=flat-square&label=codacy&logo=codacy)
 
