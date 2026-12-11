@@ -33,7 +33,7 @@ The code is by no means designed to be used by anyone other than me so if you de
 
 Here are some basic steps on how to get the bot to work yourself. If something is not clear don't contact me about it since the bot is not meant to be used by other people anyways.
 
-First make sure that you have a Mongo server installed on your machine for the bot to connect to.
+First make sure that you have a Mongo server installed on your machine for the bot to connect to. Then run these commands:
 
 ```shell
 git clone https://github.com/ixmyxmeshu/iodine-bot
