@@ -28,27 +28,6 @@ The code is by no means designed to be used by anyone other than me so if you de
 
 <br>
 <h1>
-  <sup>Steps To Install</sup>
-</h1>
-
-Here are some basic steps on how to get the bot to work yourself. If something is not clear don't contact me about it since the bot is not meant to be used by other people anyways.
-
-First make sure that you have a Mongo server installed on your machine for the bot to connect to. Then run these commands:
-
-```shell
-git clone https://github.com/ixmyxmeshu/iodine-bot
-npm install
-
-# After running the above commands make sure the bot is added to your desired server before continuing.
-
-node src/refresh-commands.js
-node src/main.js
-```
-
-After all of this the bot should be up and running.
-
-<br>
-<h1>
   <sup>License & Copyright</sup>
 </h1>
 
