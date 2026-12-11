@@ -49,7 +49,9 @@ After all of this the bot should be up and running.
 
 <br>
 <h1>
-  <sup>License</sup>
+  <sup>License & Copyright</sup>
 </h1>
 
-This bot is licened under the **MIT License**. PLEASE respect it if you do use the code from this repository.
+This repo is licened under the **MIT License**. PLEASE respect it if you do use the code from this repository.
+
+- The profile picture was found on Pinterest and the artist holds all the rights to the image.
