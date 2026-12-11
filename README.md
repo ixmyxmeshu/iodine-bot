@@ -22,15 +22,12 @@ The code is by no means designed to be used by anyone other than me so if you de
   <sup>Tools & Libraries Used</sup>
 </h1>
 
-`discord.js` - Core library that interacts with the Discord API
-
-`mongodb` - My database of choice for data storage
+- `discord.js` - Core library that interacts with the Discord API
+- `mongodb` - My database of choice for data storage
 
 <br>
 <h1>
   <sup>License & Copyright</sup>
 </h1>
 
-This repo is licened under the **MIT License**. PLEASE respect it if you do use the code from this repository.
-
-- The profile picture was found on Pinterest and the artist holds all the rights to the image.
+This repo is licened under the **MIT License**. PLEASE respect it if you do use the code from here.
