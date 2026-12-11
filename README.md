@@ -28,7 +28,7 @@ The code is by no means designed to be used by anyone other than me so if you de
 
 <br>
 <h1>
-  <sup>Steps To Build</sup>
+  <sup>Steps To Install</sup>
 </h1>
 
 Here are some basic steps on how to get the bot to work yourself. If something is not clear don't contact me about it since the bot is not meant to be used by other people anyways.
@@ -46,3 +46,10 @@ node src/main.js
 ```
 
 After all of this the bot should be up and running.
+
+<br>
+<h1>
+  <sup>License</sup>
+</h1>
+
+This bot is licened under the **MIT License**. PLEASE respect it if you do use the code from this repository.
